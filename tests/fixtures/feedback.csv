@@ -1,0 +1,16 @@
+source_type,user_identifier,raw_text,sentiment_severity
+zendesk,alice@acme.com,"Export to CSV crashes when exporting 20,000 transactions with 504 gateway timeout.",4.5
+zendesk,bob@techcorp.io,"CSV export hangs on large reports and drops connection after 2 minutes.",4.0
+g2_review,charlie@enterprise.org,"Great tool overall, but our compliance team requires Okta SAML SSO to continue.",3.5
+sales_call,daniela@globalfin.com,"Azure AD integration is a hard blocker for our 200-seat rollout.",3.8
+intercom,edward@startup.co,"Dark mode contrast is really poor in the analytics tables, hard to read text.",2.5
+intercom,fiona@designstudio.net,"Can we get better contrast on code blocks in dark theme?",2.0
+zendesk,george@logistics.com,"Push notifications on iOS are delayed by over 15 minutes.",3.2
+app_store,hannah@retail.de,"Need billing in EUR and automatic VAT invoices on the payment portal.",2.8
+zendesk,ian@biotech.com,"Search does not support boolean operators like AND or OR.",2.2
+zendesk,julia@developer.co,"API returns 429 Too Many Requests even when our burst traffic is low.",4.2
+zendesk,kevin@acme.com,"Large CSV export fails again on our monthly ledger download.",4.5
+intercom,loud_user_999@enterprise.com,"CRITICAL BUG: CSV export timeout still failing on large datasets!",5.0
+zendesk,spam_user@junk.com,"pls fix",1.0
+zendesk,spam_bot@bad.com,"broken app",1.0
+zendesk,mary@fintech.com,"Need SCIM provisioning support alongside Okta SAML SSO.",3.5

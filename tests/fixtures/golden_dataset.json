@@ -1,0 +1,816 @@
+{
+  "description": "Veritas Golden Dataset Benchmark for clustering precision/recall and guardrail validation",
+  "total_labeled_reviews": 100,
+  "themes_count": 7,
+  "labeled_reviews": [
+    {
+      "id": "REV-0001",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_001@example.com",
+      "raw_text": "Exporting large datasets over 10000 rows causes a 504 gateway timeout.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0002",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_002@example.com",
+      "raw_text": "CSV export crashes when trying to download 25k records.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0003",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_003@example.com",
+      "raw_text": "Export button spins endlessly and fails with network error.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0004",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_004@example.com",
+      "raw_text": "Large table export to Excel/CSV consistently fails.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0005",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_005@example.com",
+      "raw_text": "Need background export because browser download times out.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0006",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_006@example.com",
+      "raw_text": "Export to CSV freezes the UI on transactions screen.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0007",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_007@example.com",
+      "raw_text": "Transaction history export fails with internal server error 500.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0008",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_008@example.com",
+      "raw_text": "Cannot export more than 5k rows without timeout.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0009",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_009@example.com",
+      "raw_text": "CSV generation takes more than 2 minutes and drops connection.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0010",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_010@example.com",
+      "raw_text": "Exporting monthly analytics report hangs on 99% then errors.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0011",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_011@example.com",
+      "raw_text": "Bulk CSV downloads fail during peak business hours.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0012",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_012@example.com",
+      "raw_text": "Export report feature fails silently for datasets over 50MB.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0013",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_013@example.com",
+      "raw_text": "Our finance team cannot export quarterly logs to CSV.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0014",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_014@example.com",
+      "raw_text": "CSV download links expire before the file finishes generating.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0015",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "user_015@example.com",
+      "raw_text": "Please fix the CSV export timeout on large accounts.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0016",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_016@example.com",
+      "raw_text": "Need SAML 2.0 single sign-on support for Okta.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0017",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_017@example.com",
+      "raw_text": "Our security policy mandates Azure AD SSO integration.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0018",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_018@example.com",
+      "raw_text": "When will Google Workspace SSO be supported?",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0019",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_019@example.com",
+      "raw_text": "Cannot onboard our enterprise team without SAML SSO.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0020",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_020@example.com",
+      "raw_text": "Need SCIM provisioning alongside Okta SSO.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0021",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_021@example.com",
+      "raw_text": "Support for OneLogin or generic SAML IdP required.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0022",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_022@example.com",
+      "raw_text": "SSO login redirect fails with invalid audience error.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0023",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_023@example.com",
+      "raw_text": "Users getting logged out when SSO session refreshes.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0024",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_024@example.com",
+      "raw_text": "Enforce 2FA via our corporate IdP login flow.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0025",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_025@example.com",
+      "raw_text": "Require SSO-only login restriction for workspace members.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0026",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_026@example.com",
+      "raw_text": "Azure Active Directory SAML integration is critical for us.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0027",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_027@example.com",
+      "raw_text": "PingIdentity SSO integration requested by infosec team.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0028",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_028@example.com",
+      "raw_text": "SAML assertion signature verification error during login.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0029",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_029@example.com",
+      "raw_text": "Cannot configure custom ACS URL for enterprise SSO.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0030",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_030@example.com",
+      "raw_text": "Dark mode text contrast is too low in tables.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0031",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_031@example.com",
+      "raw_text": "Code snippets are unreadable in dark mode.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0032",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_032@example.com",
+      "raw_text": "Theme switcher resets to light mode on page refresh.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0033",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_033@example.com",
+      "raw_text": "Gray text on dark gray background fails WCAG accessibility.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0034",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_034@example.com",
+      "raw_text": "Dark theme borders are invisible on high-contrast monitors.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0035",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_035@example.com",
+      "raw_text": "Syntax highlighting colors are washed out in dark mode.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0036",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_036@example.com",
+      "raw_text": "Inputs in dark mode have bright white focus outlines.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0037",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_037@example.com",
+      "raw_text": "Mobile app dark mode causes eye strain due to pure black background.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0038",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_038@example.com",
+      "raw_text": "Need system-synchronized dark mode toggle option.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0039",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_039@example.com",
+      "raw_text": "Modal dialogs still display bright light background in dark mode.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0040",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_040@example.com",
+      "raw_text": "Table headers are hard to distinguish in dark theme.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0041",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_041@example.com",
+      "raw_text": "Selected row highlight color is too faint in dark mode.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0042",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_042@example.com",
+      "raw_text": "Icons lack contrast against dark card surfaces.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0043",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_043@example.com",
+      "raw_text": "Tooltips appear with light background even when dark mode is enabled.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0044",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_044@example.com",
+      "raw_text": "Push notifications arrive 15 minutes late on iOS.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0045",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_045@example.com",
+      "raw_text": "Android notifications are not bundled properly.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0046",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_046@example.com",
+      "raw_text": "Mention notifications fail to trigger push alerts.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0047",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_047@example.com",
+      "raw_text": "Notification sound cannot be customized on Android.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0048",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_048@example.com",
+      "raw_text": "Silent push notifications waking up the screen unnecessarily.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0049",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_049@example.com",
+      "raw_text": "Urgent ticket notifications delayed by several minutes.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0050",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_050@example.com",
+      "raw_text": "iOS badge count does not clear after opening notifications.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0051",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_051@example.com",
+      "raw_text": "Notification settings reset after mobile app update.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0052",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_052@example.com",
+      "raw_text": "Double notifications sent for every direct message.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0053",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_053@example.com",
+      "raw_text": "No lock-screen preview available for notification alerts.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0054",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_054@example.com",
+      "raw_text": "Push tokens fail to register after reinstalling app.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0055",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_055@example.com",
+      "raw_text": "Critical system alert notifications suppressed in background mode.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0056",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_056@example.com",
+      "raw_text": "Delayed push notifications on cellular network connection.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0057",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_057@example.com",
+      "raw_text": "Need invoicing in EUR and GBP instead of USD only.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0058",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_058@example.com",
+      "raw_text": "Cannot add VAT/Tax ID on the self-serve billing page.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0059",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_059@example.com",
+      "raw_text": "Receipts do not display our legal company entity address.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0060",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_060@example.com",
+      "raw_text": "Subscription renewal failed due to international card decline.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0061",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_061@example.com",
+      "raw_text": "Require annual invoices payable via SEPA bank transfer.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0062",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_062@example.com",
+      "raw_text": "Billing portal does not allow splitting charges across cards.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0063",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_063@example.com",
+      "raw_text": "Currency conversion rates on invoices are inaccurate.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0064",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_064@example.com",
+      "raw_text": "Need automated receipt emails sent to accounting address.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0065",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_065@example.com",
+      "raw_text": "Credit card expiration reminders sent even after updating card.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0066",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_066@example.com",
+      "raw_text": "Need consolidated billing for multiple subsidiary workspaces.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0067",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_067@example.com",
+      "raw_text": "Stripe payment intent times out on JCB card payments.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0068",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_068@example.com",
+      "raw_text": "Cannot download monthly invoice PDF with customized tax details.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0069",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_069@example.com",
+      "raw_text": "Tax calculation is missing Australian GST compliance.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0070",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_070@example.com",
+      "raw_text": "Search does not support AND / OR boolean logic.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0071",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_071@example.com",
+      "raw_text": "Cannot exclude tags using the minus operator in search.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0072",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_072@example.com",
+      "raw_text": "Exact phrase search with quotes returns unrelated matches.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0073",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_073@example.com",
+      "raw_text": "Fuzzy search yields too many false positives on short words.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0074",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_074@example.com",
+      "raw_text": "Filter by date range does not respect timezone offsets.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0075",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_075@example.com",
+      "raw_text": "Saved searches do not preserve complex multi-tag filters.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0076",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_076@example.com",
+      "raw_text": "Search indexing takes hours to reflect newly created tickets.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0077",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_077@example.com",
+      "raw_text": "Cannot search across attachment file names or transcripts.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0078",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_078@example.com",
+      "raw_text": "Wildcard search with asterisk crashes the search dropdown.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0079",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_079@example.com",
+      "raw_text": "Case sensitive search toggle does not work properly.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0080",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_080@example.com",
+      "raw_text": "Search query pagination breaks when sorting by relevance.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0081",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_081@example.com",
+      "raw_text": "Filter dropdown resets when clearing one selected category.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0082",
+      "ground_truth_theme": "search_boolean_operators",
+      "user_id": "user_082@example.com",
+      "raw_text": "Autocomplete suggestions show deleted workspace records.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0083",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_083@example.com",
+      "raw_text": "API returns 429 Too Many Requests under light burst traffic.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0084",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_084@example.com",
+      "raw_text": "Rate limit headers are missing from API error responses.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0085",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_085@example.com",
+      "raw_text": "Need higher API rate limit tier for automated sync scripts.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0086",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_086@example.com",
+      "raw_text": "Webhook delivery retries trigger 429 rate limit backoff.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0087",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_087@example.com",
+      "raw_text": "GraphQL queries fail with rate limit on nested resource queries.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0088",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_088@example.com",
+      "raw_text": "Exponential backoff guidance in API docs is conflicting.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0089",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_089@example.com",
+      "raw_text": "Batch endpoint needed to avoid hitting individual request limits.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0090",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_090@example.com",
+      "raw_text": "Rate limit window resets unpredictably across server nodes.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0091",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_091@example.com",
+      "raw_text": "API key level rate limit is shared across all environments.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0092",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_092@example.com",
+      "raw_text": "Need dedicated concurrency pool for background ETL pipelines.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0093",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_093@example.com",
+      "raw_text": "Webhook endpoints getting 429 dropped during bulk imports.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0094",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_094@example.com",
+      "raw_text": "Rate limit exceeded error lacks Retry-After header.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0095",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_095@example.com",
+      "raw_text": "Burst limit of 20 req/sec is too low for realtime integrations.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0096",
+      "ground_truth_theme": "api_rate_limiting_429",
+      "user_id": "user_096@example.com",
+      "raw_text": "Sandbox environment rate limits are identical to production.",
+      "sentiment_severity": 3.5
+    },
+    {
+      "id": "REV-0097",
+      "ground_truth_theme": "sso_okta_saml",
+      "user_id": "user_097@example.com",
+      "raw_text": "Need automated user deprovisioning when employee leaves in Okta SCIM.",
+      "sentiment_severity": 3.0
+    },
+    {
+      "id": "REV-0098",
+      "ground_truth_theme": "dark_mode_contrast",
+      "user_id": "user_098@example.com",
+      "raw_text": "Hover states on dropdown items are completely invisible in dark theme.",
+      "sentiment_severity": 2.5
+    },
+    {
+      "id": "REV-0099",
+      "ground_truth_theme": "mobile_notifications",
+      "user_id": "user_099@example.com",
+      "raw_text": "Tapping on push notification does not route to the referenced comment.",
+      "sentiment_severity": 3.0
+    },
+    {
+      "id": "REV-0100",
+      "ground_truth_theme": "billing_multi_currency",
+      "user_id": "user_100@example.com",
+      "raw_text": "Need automated W-9 and tax residency certificate downloads from invoices tab.",
+      "sentiment_severity": 2.0
+    }
+  ],
+  "noise_rows": [
+    {
+      "id": "NOISE-001",
+      "raw_text": "fix this pls",
+      "user_id": "spammer_1@junk.com",
+      "is_noise": true
+    },
+    {
+      "id": "NOISE-002",
+      "raw_text": "bad app",
+      "user_id": "spammer_2@junk.com",
+      "is_noise": true
+    },
+    {
+      "id": "NOISE-003",
+      "raw_text": "broken",
+      "user_id": "spammer_3@junk.com",
+      "is_noise": true
+    },
+    {
+      "id": "NOISE-004",
+      "raw_text": "asdfghjk",
+      "user_id": "spammer_4@junk.com",
+      "is_noise": true
+    },
+    {
+      "id": "NOISE-005",
+      "raw_text": "hello",
+      "user_id": "spammer_5@junk.com",
+      "is_noise": true
+    }
+  ],
+  "duplicate_rows": [
+    {
+      "id": "LOUD-DUP-001",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #1!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-002",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #2!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-003",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #3!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-004",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #4!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-005",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #5!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-006",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #6!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-007",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #7!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    },
+    {
+      "id": "LOUD-DUP-008",
+      "ground_truth_theme": "csv_export_timeout",
+      "user_id": "loud_complainer_999@enterprise.com",
+      "raw_text": "CRITICAL BUG: CSV export timeout still failing on large datasets, attempt #8!",
+      "sentiment_severity": 5.0,
+      "is_loud_user_repeat": true
+    }
+  ],
+  "say_vs_do_conflict": {
+    "conflicted_theme": "csv_export_timeout",
+    "qualitative_volume": 23,
+    "telemetry_metric": {
+      "feature_tag": "csv_export",
+      "active_users": 450,
+      "usage_trend_pct": -22.5,
+      "expected_conflict_flag": true,
+      "reason": "High complaint volume diverges from product telemetry: active feature usage has decreased by 22.5%."
+    }
+  }
+}

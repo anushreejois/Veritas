@@ -249,7 +249,11 @@ INSTRUCTIONS:
         except Exception as exc:
             logger.warning("Gemini repair call failed: %s", exc)
 
-    # Deterministic repair fallback: re-ground any invalid or empty citations using valid IDs
+    if not use_mock:
+        # Never silently invent or reassign citations when LLM repair is unavailable or failed.
+        return candidate_prd
+
+    # Explicit mock fallback for isolated unit testing only
     repaired_reqs: list[PRDRequirement] = []
     fallback_id = uuid.UUID(valid_id_strings[0]) if valid_id_strings else uuid.uuid4()
 

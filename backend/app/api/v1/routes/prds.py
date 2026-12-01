@@ -1,7 +1,7 @@
 import logging
 import uuid
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -154,7 +154,7 @@ async def generate_and_verify_prd(
                 "title": "Citation Integrity Violation",
                 "status": 422,
                 "detail": err.message,
-                "instance": str(request.url),
+                "instance": request.url.path,
             },
         )
 

@@ -1,7 +1,7 @@
 import logging
 import uuid
 from typing import Any, Optional
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.evidence import ThemeEvidence
@@ -39,6 +39,9 @@ def validate_citations_against_whitelist(
     """
     invalid_ids: list[str] = []
     ungrounded_req_ids: list[str] = []
+
+    if not candidate.requirements:
+        return [], ["PRD-NO-REQUIREMENTS"]
 
     for req in candidate.requirements:
         if not req.cited_feedback_ids:
@@ -153,13 +156,21 @@ async def verify_and_persist_prd(
             ungrounded_req_ids=ungrounded_reqs,
         )
 
-    # 5. Persist verified PRD into PostgreSQL
+    # 5. Compute next PRD version for this theme and persist verified PRD
+    version_result = await db.execute(
+        select(func.coalesce(func.max(PRD.version), 0)).where(
+            PRD.workspace_id == workspace_id,
+            PRD.theme_id == theme_id,
+        )
+    )
+    next_version = int(version_result.scalar_one()) + 1
+
     prd = PRD(
         workspace_id=workspace_id,
         theme_id=theme_id,
         title=f"PRD: {theme_title[:200]}",
         content_json=current_candidate.model_dump(mode="json"),
-        version=1,
+        version=next_version,
     )
     db.add(prd)
     await db.commit()

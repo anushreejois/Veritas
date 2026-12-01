@@ -13,6 +13,7 @@ from app.main import app
 from app.models.theme import Theme
 from app.models.workspace import Workspace
 from app.core.database import AsyncSessionLocal
+from app.schemas.prd import GeneratedPRDContent, PRDRequirement
 
 
 @pytest.mark.anyio
@@ -161,6 +162,87 @@ async def test_generate_prd_fails_on_theme_without_evidence():
         prd_res = await ac.post(
             f"/api/v1/workspaces/{workspace_id}/themes/{empty_theme_id}/prds"
         )
-        # Should be rejected with 422 Unprocessable Entity
+        # Should be rejected with 422 Unprocessable Content
         assert prd_res.status_code == 422
         assert "zero verified evidence" in prd_res.json()["detail"].lower()
+
+
+@pytest.mark.anyio
+async def test_generate_prd_rejects_hallucinated_citations_with_422(monkeypatch):
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        ws_res = await ac.post(
+            "/api/v1/workspaces",
+            json={"name": "Hallucination Gate Workspace"},
+        )
+        assert ws_res.status_code == 201
+        workspace_id = ws_res.json()["id"]
+
+        ingest_res = await ac.post(
+            f"/api/v1/workspaces/{workspace_id}/feedback-ingest",
+            json={
+                "items": [
+                    {
+                        "source_type": "zendesk",
+                        "user_identifier": "user1@corp.com",
+                        "raw_text": "SSO SAML login fails with invalid assertion signature error.",
+                        "sentiment_severity": 4.2,
+                    },
+                    {
+                        "source_type": "intercom",
+                        "user_identifier": "user2@corp.com",
+                        "raw_text": "Enterprise SAML SSO login throws 500 error after IdP redirect.",
+                        "sentiment_severity": 4.5,
+                    },
+                ]
+            },
+        )
+        assert ingest_res.status_code == 202
+
+        cluster_res = await ac.post(
+            f"/api/v1/workspaces/{workspace_id}/clustering-runs",
+            json={"min_cluster_size": 2, "min_samples": 2},
+        )
+        assert cluster_res.status_code == 200
+
+        themes_res = await ac.get(f"/api/v1/workspaces/{workspace_id}/themes")
+        theme_id = themes_res.json()["themes"][0]["id"]
+
+        hallucinated_uuid = uuid.uuid4()
+        hallucinated_prd = GeneratedPRDContent(
+            problem_statement="SSO failures",
+            evidence_summary="Summary",
+            requirements=[
+                PRDRequirement(
+                    id="REQ-1",
+                    category="functional",
+                    title="Fix SAML assertion validation",
+                    description="Validate assertion clock skew",
+                    priority="P0",
+                    cited_feedback_ids=[hallucinated_uuid],
+                )
+            ],
+        )
+
+        async def _fake_synthesize(**kwargs):
+            return hallucinated_prd
+
+        async def _fake_repair(**kwargs):
+            # Repair fails to replace the hallucinated UUID
+            return hallucinated_prd
+
+        monkeypatch.setattr("app.api.v1.routes.prds.synthesize_prd_candidate", _fake_synthesize)
+        monkeypatch.setattr("app.services.citation_gate.repair_prd_citations", _fake_repair)
+
+        prd_res = await ac.post(
+            f"/api/v1/workspaces/{workspace_id}/themes/{theme_id}/prds"
+        )
+        assert prd_res.status_code == 422
+        body = prd_res.json()
+        assert body["type"] == "https://api.veritas.dev/errors/citation-integrity-violation"
+        assert body["status"] == 422
+        assert str(hallucinated_uuid) in body["detail"]
+
+        # Verify nothing was persisted to PostgreSQL
+        list_res = await ac.get(f"/api/v1/workspaces/{workspace_id}/themes/{theme_id}/prds")
+        assert list_res.status_code == 200
+        assert list_res.json()["total"] == 0
